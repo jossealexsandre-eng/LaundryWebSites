@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #2f4156;
+  --navy-deep: #243344;
+  --teal: #567c8d;
+  --sky: #c8d9e6;
+  --beige: #f5efeb;
+  --white: #ffffff;
+  --danger-text: #991b1b;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-teal: var(--teal);
+  --color-sky: var(--sky);
+  --color-beige: var(--beige);
+  --color-white: var(--white);
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color: var(--navy);
+  background-color: var(--white);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--navy);
+  background-color: var(--white);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring yang jelas dan kontras sesuai aksesibilitas */
+:focus-visible {
+  outline: 2.5px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Link underline hover motion */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms ease-out;
+}
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Primary & secondary button press feel (1-2px) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.375rem;
+  border-radius: 0.5rem;
+  background-color: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition:
+    background-color 160ms ease,
+    transform 120ms ease,
+    box-shadow 160ms ease;
+  cursor: pointer;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--navy-deep);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1.5px);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--white);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition:
+    background-color 160ms ease,
+    transform 120ms ease;
+  cursor: pointer;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--beige);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1.5px);
+}
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Hero washing machine & copy choreographed entrance (anti-slop editorial deceleration) */
+@keyframes heroMachineEnter {
+  from {
+    opacity: 0.01;
+    transform: translateY(18px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroCopyEnter {
+  from {
+    opacity: 0.01;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollCueDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.hero-machine-1 {
+  animation: heroMachineEnter 640ms var(--ease-editorial) 40ms both;
+}
+.hero-machine-2 {
+  animation: heroMachineEnter 640ms var(--ease-editorial) 130ms both;
+}
+.hero-machine-3 {
+  animation: heroMachineEnter 640ms var(--ease-editorial) 220ms both;
+}
+
+.hero-copy-1 {
+  animation: heroCopyEnter 560ms var(--ease-editorial) 160ms both;
+}
+.hero-copy-2 {
+  animation: heroCopyEnter 560ms var(--ease-editorial) 250ms both;
+}
+.hero-copy-3 {
+  animation: heroCopyEnter 560ms var(--ease-editorial) 340ms both;
+}
+
+.hero-scroll-cue {
+  animation: scrollCueDrift 2.8s ease-in-out infinite;
+}
+
+/* Tactile editorial card hover (GPU-only, zero layout shift) */
+.card-editorial {
+  transition:
+    transform 260ms var(--ease-editorial),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms var(--ease-editorial);
+}
+.card-editorial:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(47, 65, 86, 0.08);
+}
+
+/* Scroll reveal (defaults visible if JS fails; JS opts in cleanly for below-the-fold) */
+.reveal-item {
+  transition:
+    opacity 540ms var(--ease-editorial),
+    transform 540ms var(--ease-editorial);
+  will-change: transform, opacity;
+}
+.reveal-item[data-reveal-state="hidden"] {
+  opacity: 0.01;
+  transform: translateY(18px);
+}
+.reveal-item[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+.reveal-float {
+  transition:
+    opacity 640ms var(--ease-editorial),
+    transform 640ms var(--ease-editorial);
+  will-change: transform, opacity;
+}
+.reveal-float[data-reveal-state="hidden"] {
+  opacity: 0.01;
+  transform: translateY(22px) scale(0.985);
+}
+.reveal-float[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: auto;
+}
+
+.reveal-scale {
+  transition:
+    opacity 620ms var(--ease-editorial),
+    transform 620ms var(--ease-editorial);
+  will-change: transform, opacity;
+}
+.reveal-scale[data-reveal-state="hidden"] {
+  opacity: 0.01;
+  transform: translateY(14px) scale(0.96);
+}
+.reveal-scale[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: auto;
+}
+
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-machine-1,
+  .hero-machine-2,
+  .hero-machine-3,
+  .hero-copy-1,
+  .hero-copy-2,
+  .hero-copy-3,
+  .hero-scroll-cue {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-item,
+  .reveal-float,
+  .reveal-scale,
+  .card-editorial,
+  .nav-link-underline::after,
+  .btn-primary,
+  .btn-secondary {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Print CSS untuk nota kertas bernuansa Beige, label kantong, dan agenda kurir */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #2f4156 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .bag-label-page {
+    break-after: page;
+    page-break-after: always;
+  }
+}

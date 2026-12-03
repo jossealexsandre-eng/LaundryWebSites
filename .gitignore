@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp/
+
+# Next.js & Vercel
+.next/
+.next-dev/
+.vercel/
+out/
+
+# Environment & local secrets (JANGAN pernah push .env ke GitHub)
+.env
+.env.*
+!.env.example
+
+# Local runtime artifacts
+.tmp/
+storage/uploads/
+
+# Logs & tests
+npm-debug.log*
+coverage/
+*.tsbuildinfo
+next-env.d.ts
