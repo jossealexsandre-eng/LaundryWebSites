@@ -872,11 +872,11 @@ export async function reserveProductionSlotAtomic(
   }
 
   const affected = await tx.$executeRaw`
-    UPDATE production_slots
-    SET usedCount = usedCount + 1, updatedAt = NOW(3)
-    WHERE id = ${slot.id}
-      AND isBlocked = 0
-      AND usedCount < quota
+    UPDATE "production_slots"
+    SET "usedCount" = "usedCount" + 1, "updatedAt" = NOW()
+    WHERE "id" = ${slot.id}
+      AND "isBlocked" = false
+      AND "usedCount" < "quota"
   `;
 
   if (Number(affected) !== 1) {
@@ -918,9 +918,9 @@ export async function releaseProductionSlotReservationAtomic(
 
   if (updated.count === 1) {
     await tx.$executeRaw`
-      UPDATE production_slots
-      SET usedCount = GREATEST(usedCount - 1, 0), updatedAt = NOW(3)
-      WHERE id = ${res.productionSlotId}
+      UPDATE "production_slots"
+      SET "usedCount" = GREATEST("usedCount" - 1, 0), "updatedAt" = NOW()
+      WHERE "id" = ${res.productionSlotId}
     `;
   }
 }

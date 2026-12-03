@@ -27,7 +27,12 @@ const weighSchema = z.object({
     .trim()
     .max(500)
     .refine(
-      (val) => val === "" || /^\/api\/uploads\/[a-zA-Z0-9._-]+$/.test(val),
+      (val) =>
+        val === "" ||
+        /^\/api\/uploads\/[a-zA-Z0-9._-]+$/.test(val) ||
+        /^https:\/\/[a-zA-Z0-9.-]+\.public\.blob\.vercel-storage\.com\/[a-zA-Z0-9/._-]+$/.test(
+          val
+        ),
       "URL foto bukti timbangan tidak valid."
     )
     .optional()

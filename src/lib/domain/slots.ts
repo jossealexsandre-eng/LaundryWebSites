@@ -251,11 +251,11 @@ export async function reserveSlotAtomic(
   }
 
   const affected = await tx.$executeRaw`
-    UPDATE schedule_slots
-    SET reservedCount = reservedCount + 1, updatedAt = NOW(3)
-    WHERE id = ${slot.id}
-      AND isBlocked = 0
-      AND reservedCount < capacity
+    UPDATE "schedule_slots"
+    SET "reservedCount" = "reservedCount" + 1, "updatedAt" = NOW()
+    WHERE "id" = ${slot.id}
+      AND "isBlocked" = false
+      AND "reservedCount" < "capacity"
   `;
 
   if (Number(affected) !== 1) {
@@ -300,9 +300,9 @@ export async function releaseSlotReservationAtomic(
 
   if (updated.count === 1) {
     await tx.$executeRaw`
-      UPDATE schedule_slots
-      SET reservedCount = GREATEST(reservedCount - 1, 0), updatedAt = NOW(3)
-      WHERE id = ${reservation.slotId}
+      UPDATE "schedule_slots"
+      SET "reservedCount" = GREATEST("reservedCount" - 1, 0), "updatedAt" = NOW()
+      WHERE "id" = ${reservation.slotId}
     `;
   }
 }

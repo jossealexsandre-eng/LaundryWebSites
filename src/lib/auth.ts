@@ -22,7 +22,7 @@ export const auth = betterAuth({
     process.env.BETTER_AUTH_SECRET ||
     "cleanly-local-dev-secret-key-9f3a8d2c7e1b4056a92f1e8c4b7d3a60",
   database: prismaAdapter(prisma, {
-    provider: "mysql",
+    provider: "postgresql",
   }),
   emailAndPassword: {
     enabled: true,

@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -590,7 +590,7 @@ model OrderQuoteVersion {
   orderId               String
   order                 Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
   versionNumber         Int
-  itemsSnapshotJson     String      @db.LongText
+  itemsSnapshotJson     String      @db.Text
   subtotalAmount        Int
   pickupFee             Int
   deliveryFee           Int
@@ -701,7 +701,7 @@ model PaymentAttempt {
   redirectUrl           String?              @db.Text
   paymentType           String?              @db.VarChar(60)
   fraudStatus           String?              @db.VarChar(40)
-  rawLastResponseJson   String?              @db.LongText
+  rawLastResponseJson   String?              @db.Text
   paidAt                DateTime?
   expiresAt             DateTime?
   createdByUserId       String?
@@ -729,7 +729,7 @@ model PaymentProviderEvent {
   currency                String?         @db.VarChar(10)
   verifiedWithProviderApi Boolean         @default(false)
   processingOutcome       String          @db.VarChar(60)
-  payloadJson             String          @db.LongText
+  payloadJson             String          @db.Text
   receivedAt              DateTime        @default(now())
 
   @@index([merchantReference, receivedAt])
@@ -787,7 +787,7 @@ model AuditLog {
   entityType  String   @db.VarChar(60)
   entityId    String   @db.VarChar(80)
   summary     String   @db.VarChar(255)
-  diffJson    String?  @db.LongText
+  diffJson    String?  @db.Text
   ipAddress   String?  @db.VarChar(64)
   createdAt   DateTime @default(now())
 

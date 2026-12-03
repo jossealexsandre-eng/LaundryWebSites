@@ -40,9 +40,9 @@ export default async function AdminOrdersPage({
   const where: Record<string, unknown> = {};
   if (sp.q?.trim()) {
     where.OR = [
-      { orderNumber: { contains: sp.q.trim() } },
-      { customerName: { contains: sp.q.trim() } },
-      { customerPhone: { contains: sp.q.trim() } },
+      { orderNumber: { contains: sp.q.trim(), mode: "insensitive" } },
+      { customerName: { contains: sp.q.trim(), mode: "insensitive" } },
+      { customerPhone: { contains: sp.q.trim(), mode: "insensitive" } },
     ];
   }
   if (sp.status) {

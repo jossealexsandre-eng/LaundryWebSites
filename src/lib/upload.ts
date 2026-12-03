@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { put } from "@vercel/blob";
 import sharp, { type Metadata } from "sharp";
 import { DomainError } from "@/lib/auth-guard";
 
@@ -41,7 +42,6 @@ export async function saveValidatedImageUpload(file: File): Promise<{
 
   const rawBuffer = Buffer.from(await file.arrayBuffer());
 
-  // Validate actual image content & decode via sharp (rejects spoofed MIME / non-image payloads)
   let metadata: Metadata;
   try {
     metadata = await sharp(rawBuffer).metadata();
@@ -71,11 +71,26 @@ export async function saveValidatedImageUpload(file: File): Promise<{
     .toBuffer({ resolveWithObject: true });
 
   const filename = `cleanly-${Date.now()}-${crypto.randomBytes(6).toString("hex")}.webp`;
+
+  // Di Vercel, simpan permanen ke Vercel Blob bila BLOB_READ_WRITE_TOKEN tersedia
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`uploads/${filename}`, sanitizedBuffer.data, {
+      access: "public",
+      contentType: "image/webp",
+    });
+    return {
+      filename,
+      publicUrl: blob.url,
+      width: sanitizedBuffer.info.width,
+      height: sanitizedBuffer.info.height,
+      sizeBytes: sanitizedBuffer.data.byteLength,
+    };
+  }
+
   const targetDir = getUploadStorageDir();
   const fullPath = path.join(targetDir, filename);
 
   await fs.promises.writeFile(fullPath, sanitizedBuffer.data);
-  // Confirm file is truly persisted before returning success
   const stat = await fs.promises.stat(fullPath);
   if (!stat.isFile() || stat.size === 0) {
     throw new DomainError("Gagal menyimpan file gambar ke penyimpanan.", {

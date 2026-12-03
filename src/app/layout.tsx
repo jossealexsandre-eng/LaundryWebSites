@@ -7,6 +7,8 @@ import { Navbar } from "@/components/Navbar";
 import { getCurrentActor } from "@/lib/auth-guard";
 import { getStoreConfig } from "@/lib/store-config";
 
+export const dynamic = "force-dynamic";
+
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["600", "700"],
